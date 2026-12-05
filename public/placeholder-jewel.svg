@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#F2E9D8"/>
+  <circle cx="200" cy="200" r="70" fill="none" stroke="#C9A24B" stroke-width="4"/>
+  <circle cx="200" cy="200" r="12" fill="#C9A24B"/>
+  <text x="200" y="330" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#9C6B3E">Lalitha Jewelers</text>
+</svg>

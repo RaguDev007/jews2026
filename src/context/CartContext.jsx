@@ -1,13 +1,5 @@
 import { createContext, useContext, useState } from 'react';
 
-/**
- * ================================================================
- * CONTEXT — CartContext
- * ----------------------------------------------------------------
- * Simple in-memory shopping cart shared across pages. Checkout
- * hands this list off to the payment step (see Checkout notes in
- * ProductDetail.jsx for where to plug Razorpay/Stripe).
- * ================================================================ */
 const CartContext = createContext(null);
 
 export function CartProvider({ children }) {
@@ -29,8 +21,11 @@ export function CartProvider({ children }) {
 
   const totalAmount = items.reduce((sum, i) => sum + Number(i.product.price) * i.qty, 0);
 
+  // ADD THIS: Calculate the total quantity of items in the cart
+  const cartCount = items.reduce((count, i) => count + i.qty, 0);
+
   return (
-    <CartContext.Provider value={{ items, addItem, removeItem, totalAmount }}>
+    <CartContext.Provider value={{ items, addItem, removeItem, totalAmount, cartCount }}>
       {children}
     </CartContext.Provider>
   );

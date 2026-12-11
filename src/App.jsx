@@ -8,6 +8,7 @@ import ProductDetail from './pages/ProductDetail';
 import MetalRates from './pages/MetalRates';
 import AboutUs from './pages/AboutUs';
 import ContactUs from './pages/ContactUs';
+import Cart from './pages/cart'; // <--- ADD THIS IMPORT
 
 import AdminLogin from './pages/admin/AdminLogin';
 import AdminLayout from './pages/admin/AdminLayout';
@@ -16,26 +17,17 @@ import AdminAddProduct from './pages/admin/AdminAddProduct';
 import AdminCategories from './pages/admin/AdminCategories';
 import AdminRates from './pages/admin/AdminRates';
 
-/**
- * ================================================================
- * ROOT — App
- * ----------------------------------------------------------------
- * Two route "families":
- *   1) Public storefront -> wrapped in Navbar + Footer
- *   2) /admin/*           -> its own layout (AdminLayout has the
- *                             sidebar + login guard, no public nav)
- * ================================================================
- */
 export default function App() {
   return (
     <Routes>
-      {/* ---- Admin area (separate shell, no public navbar/footer) ---- */}
+      {/* ---- Admin area ---- */}
       <Route path="/admin/login" element={<AdminLogin />} />
       <Route path="/admin/dashboard" element={<AdminLayout />}>
         <Route index element={<AdminProductList />} />
         <Route path="add-product" element={<AdminAddProduct />} />
         <Route path="categories" element={<AdminCategories />} />
         <Route path="rates" element={<AdminRates />} />
+        {/* REMOVED CartProvider FROM HERE */}
       </Route>
 
       {/* ---- Public storefront ---- */}
@@ -51,6 +43,9 @@ export default function App() {
               <Route path="/rates" element={<MetalRates />} />
               <Route path="/about" element={<AboutUs />} />
               <Route path="/contact" element={<ContactUs />} />
+
+              {/* FIXED: Use the actual Cart page, not the Provider */}
+              <Route path="/cart" element={<Cart />} />
             </Routes>
             <Footer />
           </>

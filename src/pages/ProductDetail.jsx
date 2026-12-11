@@ -27,7 +27,7 @@ export default function ProductDetail() {
     productApi.getBySlug(slug).then((res) => {
       setProduct(res.data);
       document.title = `${res.data.name} | Lalitha Jewelers`;
-    }).catch(() => {});
+    }).catch(() => { });
   }, [slug]);
 
   if (!product) return <p className="empty-state">Loading…</p>;
